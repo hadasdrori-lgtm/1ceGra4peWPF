@@ -1,17 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using _1ceGra4pe;
+using Service;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace _1ceGra4peWPF
 {
@@ -20,9 +10,34 @@ namespace _1ceGra4peWPF
     /// </summary>
     public partial class LoginPage : Page
     {
+        APIService service = new APIService();
+        PersonTblList people;
+  
         public LoginPage()
         {
             InitializeComponent();
+        }
+
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            GetAllPeople();
+            PersonTbl? p=people.Find(x => x.Passw == PasswordBox.Password && x.Name == UsernameTextBox.Text);
+            if (p == null)
+            {
+
+            }
+            NavigationService.Navigate(new SearchPage());
+
+        }
+
+        public async void GetAllPeople()
+        {
+            people = await service.GetAllPersons();
+        }
+
+        private void SignUpButton_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

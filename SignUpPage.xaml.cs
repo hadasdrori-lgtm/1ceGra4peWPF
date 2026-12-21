@@ -24,5 +24,20 @@ namespace _1ceGra4peWPF
         {
             InitializeComponent();
         }
+
+        //private void SignUpButton_Click(object sender, RoutedEventArgs e)
+        //{
+        //    // We will add the registration logic here
+        //}
+
+        private void LoginLink_MouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            NavigationService?.Navigate(new LoginPage());
+        }
+
+        private void SignUpButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

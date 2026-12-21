@@ -3,7 +3,6 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-      xmlns:local="clr-namespace:_1ceGra4peWPF"
       mc:Ignorable="d"
       d:DesignHeight="700"
       d:DesignWidth="1100"
@@ -12,35 +11,28 @@
 
     <Page.Resources>
 
-        <!-- Colors -->
-        <SolidColorBrush x:Key="AccentBrush" Color="#9675FF"/>
-        <SolidColorBrush x:Key="SecondaryBrush" Color="#B49AFF"/>
-        <SolidColorBrush x:Key="MutedBrush" Color="#9299B2"/>
-
-        <!-- Input style -->
-        <Style x:Key="InputStyle" TargetType="TextBox">
-            <Setter Property="Foreground" Value="White"/>
+        <Style x:Key="InputBox" TargetType="TextBox">
             <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Padding" Value="5"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="5"/>
         </Style>
 
-        <!-- Main button -->
-        <Style x:Key="LoginButtonStyle" TargetType="Button">
+        <Style x:Key="LoginButton" TargetType="Button">
+            <Setter Property="Background" Value="#9675FF"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="15"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Background" Value="#9675FF"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Height" Value="48"/>
+            <Setter Property="Height" Value="49"/>
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
-                                CornerRadius="10">
+                                CornerRadius="9">
                             <ContentPresenter HorizontalAlignment="Center"
                                               VerticalAlignment="Center"/>
                         </Border>
@@ -50,6 +42,9 @@
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
                     <Setter Property="Background" Value="#805CEB"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
@@ -62,41 +57,43 @@
             <ColumnDefinition Width="0.9*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- LEFT SIDE -->
+        <!-- LEFT PANEL -->
         <Grid Grid.Column="0" ClipToBounds="True">
 
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#15152F" Offset="0"/>
-                    <GradientStop Color="#201743" Offset="0.55"/>
-                    <GradientStop Color="#11182D" Offset="1"/>
+                    <GradientStop Color="#171632" Offset="0"/>
+                    <GradientStop Color="#29204F" Offset="0.55"/>
+                    <GradientStop Color="#10172B" Offset="1"/>
                 </LinearGradientBrush>
             </Grid.Background>
 
-            <!-- Decorative circles -->
-            <Ellipse Width="450" Height="450"
-                     Fill="#209675FF"
+            <Ellipse Width="400"
+                     Height="400"
+                     Fill="#259675FF"
                      HorizontalAlignment="Left"
                      VerticalAlignment="Top"
-                     Margin="-180,-180,0,0"/>
+                     Margin="-180,-170,0,0"/>
 
-            <Ellipse Width="350" Height="350"
-                     Fill="#159675FF"
+            <Ellipse Width="350"
+                     Height="350"
+                     Fill="#209675FF"
                      HorizontalAlignment="Right"
                      VerticalAlignment="Bottom"
-                     Margin="0,0,-130,-130"/>
+                     Margin="0,0,-150,-150"/>
 
             <StackPanel Margin="65,55,50,50">
 
-                <!-- Logo -->
-                <StackPanel Orientation="Horizontal"
-                            VerticalAlignment="Center">
+                <!-- LOGO -->
+                <StackPanel Orientation="Horizontal">
 
-                    <Border Width="44" Height="44"
+                    <Border Width="46"
+                            Height="46"
                             Background="#9675FF"
                             CornerRadius="12">
+
                         <TextBlock Text="♫"
-                                   FontSize="27"
+                                   FontSize="29"
                                    Foreground="White"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"/>
@@ -104,70 +101,57 @@
 
                     <TextBlock Text="IceGrape"
                                Foreground="White"
-                               FontSize="25"
+                               FontSize="27"
                                FontWeight="Bold"
                                Margin="13,0,0,0"
                                VerticalAlignment="Center"/>
                 </StackPanel>
 
-                <TextBlock Text="YOUR MUSIC."
+                <TextBlock Text="WELCOME TO YOUR MUSIC WORLD"
                            Foreground="#B49AFF"
-                           FontSize="13"
+                           FontSize="12"
                            FontWeight="Bold"
-                           Margin="0,105,0,12"/>
+                           Margin="0,115,0,15"/>
 
-                <TextBlock Text="Every song.&#10;Every chord."
+                <TextBlock Text="Your music.&#10;Your chords.&#10;Your way."
                            Foreground="White"
-                           FontSize="46"
+                           FontSize="43"
                            FontWeight="Bold"
-                           LineHeight="57"/>
+                           LineHeight="55"/>
 
-                <TextBlock Text="Discover songs, follow lyrics, learn chords,&#10;and play your favorite music."
+                <TextBlock Text="Discover songs, explore chords, and play&#10;the music you love."
                            Foreground="#B5B8CC"
                            FontSize="16"
-                           LineHeight="25"
-                           Margin="0,22,0,0"/>
+                           LineHeight="26"
+                           Margin="0,25,0,0"/>
 
-                <!-- Decorative music cards -->
+                <!-- CHORD DECORATION -->
                 <Border Background="#252342"
                         CornerRadius="16"
-                        Padding="20"
+                        Padding="22"
                         Margin="0,55,0,0"
                         BorderBrush="#49416E"
                         BorderThickness="1">
 
                     <StackPanel>
 
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="♫"
-                                       Foreground="#B49AFF"
-                                       FontSize="20"
-                                       Margin="0,0,10,0"/>
+                        <TextBlock Text="YOUR NEXT SONG STARTS HERE"
+                                   Foreground="#9299B2"
+                                   FontSize="11"
+                                   FontWeight="Bold"/>
 
-                            <TextBlock Text="NOW PLAYING"
-                                       Foreground="#9299B2"
-                                       FontSize="11"
-                                       FontWeight="Bold"
-                                       VerticalAlignment="Center"/>
-                        </StackPanel>
-
-                        <TextBlock Text="Your next favorite song"
+                        <TextBlock Text="Find it. Learn it. Play it."
                                    Foreground="White"
                                    FontSize="19"
                                    FontWeight="SemiBold"
-                                   Margin="0,12,0,5"/>
+                                   Margin="0,12,0,20"/>
 
-                        <TextBlock Text="Lyrics • Chords • Tabs"
-                                   Foreground="#A8A3C5"
-                                   FontSize="13"/>
-
-                        <StackPanel Orientation="Horizontal"
-                                    Margin="0,20,0,0">
+                        <StackPanel Orientation="Horizontal">
 
                             <Border Background="#45366E"
                                     CornerRadius="7"
-                                    Padding="13,8"
-                                    Margin="0,0,9,0">
+                                    Padding="14,9"
+                                    Margin="0,0,10,0">
                                 <TextBlock Text="Am"
                                            Foreground="#D5C7FF"
                                            FontWeight="Bold"/>
@@ -175,8 +159,8 @@
 
                             <Border Background="#45366E"
                                     CornerRadius="7"
-                                    Padding="13,8"
-                                    Margin="0,0,9,0">
+                                    Padding="14,9"
+                                    Margin="0,0,10,0">
                                 <TextBlock Text="F"
                                            Foreground="#D5C7FF"
                                            FontWeight="Bold"/>
@@ -184,8 +168,8 @@
 
                             <Border Background="#45366E"
                                     CornerRadius="7"
-                                    Padding="13,8"
-                                    Margin="0,0,9,0">
+                                    Padding="14,9"
+                                    Margin="0,0,10,0">
                                 <TextBlock Text="C"
                                            Foreground="#D5C7FF"
                                            FontWeight="Bold"/>
@@ -193,7 +177,7 @@
 
                             <Border Background="#45366E"
                                     CornerRadius="7"
-                                    Padding="13,8">
+                                    Padding="14,9">
                                 <TextBlock Text="G"
                                            Foreground="#D5C7FF"
                                            FontWeight="Bold"/>
@@ -202,16 +186,17 @@
                         </StackPanel>
                     </StackPanel>
                 </Border>
-                <TextBlock Text="MADE FOR PEOPLE WHO LOVE MUSIC."
+
+                <TextBlock Text="MADE FOR PEOPLE WHO LOVE MUSIC"
                            Foreground="#777493"
                            FontSize="10"
                            FontWeight="Bold"
-                           />
+                           Margin="0,55,0,0"/>
 
             </StackPanel>
         </Grid>
 
-        <!-- RIGHT SIDE -->
+        <!-- RIGHT PANEL -->
         <Grid Grid.Column="1"
               Background="#0B1020">
 
@@ -219,18 +204,18 @@
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center">
 
-                <TextBlock Text="Welcome back"
+                <TextBlock Text="Log in"
                            Foreground="White"
-                           FontSize="32"
+                           FontSize="34"
                            FontWeight="Bold"/>
 
-                <TextBlock Text="Log in to continue your musical journey."
+                <TextBlock Text="Welcome back! Continue your musical journey."
                            Foreground="#9299B2"
-                           FontSize="14"
-                           Margin="0,10,0,35"/>
+                           FontSize="13"
+                           Margin="0,10,0,40"/>
 
-                <!-- Email -->
-                <TextBlock Text="Email address"
+                <!-- USERNAME / EMAIL -->
+                <TextBlock Text="Email or username"
                            Foreground="#D5D7E3"
                            FontSize="13"
                            FontWeight="SemiBold"
@@ -240,28 +225,25 @@
                         BorderBrush="#303951"
                         BorderThickness="1"
                         CornerRadius="9"
-                        Height="49"
+                        Height="50"
                         Padding="12,0">
 
                     <Grid>
-                        <TextBox x:Name="EmailTextBox"
-                                 Style="{StaticResource InputStyle}"
-                                 VerticalAlignment="Center"/>
+                        <TextBox x:Name="UsernameTextBox"
+                                 Style="{StaticResource InputBox}"/>
 
-                        <TextBlock Text="Enter your email"
+                        <TextBlock Text="Enter your email or username"
                                    Foreground="#626B85"
                                    IsHitTestVisible="False"
                                    VerticalAlignment="Center"
-                                   Margin="6,0,0,0">
+                                   Margin="5,0,0,0">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
-                                    <Setter Property="Visibility"
-                                            Value="Collapsed"/>
+                                    <Setter Property="Visibility" Value="Collapsed"/>
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Text, ElementName=EmailTextBox}"
+                                        <DataTrigger Binding="{Binding Text, ElementName=UsernameTextBox}"
                                                      Value="">
-                                            <Setter Property="Visibility"
-                                                    Value="Visible"/>
+                                            <Setter Property="Visibility" Value="Visible"/>
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
@@ -270,18 +252,18 @@
                     </Grid>
                 </Border>
 
-                <!-- Password -->
+                <!-- PASSWORD -->
                 <TextBlock Text="Password"
                            Foreground="#D5D7E3"
                            FontSize="13"
                            FontWeight="SemiBold"
-                           Margin="0,22,0,9"/>
+                           Margin="0,24,0,9"/>
 
                 <Border Background="#171D31"
                         BorderBrush="#303951"
                         BorderThickness="1"
                         CornerRadius="9"
-                        Height="49"
+                        Height="50"
                         Padding="12,0">
 
                     <PasswordBox x:Name="PasswordBox"
@@ -292,20 +274,28 @@
                                  VerticalContentAlignment="Center"/>
                 </Border>
 
-                <!-- Forgot password -->
-                <TextBlock Text="Forgot password?"
-                           Foreground="#B49AFF"
+                <!-- REMEMBER ME -->
+                <CheckBox Content="Remember me"
+                          Foreground="#9299B2"
+                          FontSize="12"
+                          Margin="0,17,0,27"/>
+
+                <!-- LOGIN BUTTON -->
+                <Button x:Name="LoginButton"
+                        Content="Log in"
+                        Style="{StaticResource LoginButton}"
+                        Click="LoginButton_Click"/>
+
+                <!-- STATUS MESSAGE -->
+                <TextBlock x:Name="MessageTextBlock"
+                           Foreground="#FF7777"
                            FontSize="12"
-                           HorizontalAlignment="Right"
-                           Margin="0,13,0,25"
-                           Cursor="Hand"/>
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Margin="0,15,0,0"/>
 
-                <!-- Login -->
-                <Button Content="Log in"
-                        Style="{StaticResource LoginButtonStyle}"/>
-
-                <!-- Divider -->
-                <Grid Margin="0,27,0,27">
+                <!-- DIVIDER -->
+                <Grid Margin="0,30,0,25">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition/>
                         <ColumnDefinition Width="Auto"/>
@@ -317,10 +307,10 @@
                             VerticalAlignment="Center"/>
 
                     <TextBlock Grid.Column="1"
-                               Text="OR"
+                               Text="NEW TO ICEGRAPE?"
                                Foreground="#727B94"
-                               FontSize="11"
-                               Margin="15,0"/>
+                               FontSize="10"
+                               Margin="14,0"/>
 
                     <Border Grid.Column="2"
                             Height="1"
@@ -328,40 +318,22 @@
                             VerticalAlignment="Center"/>
                 </Grid>
 
-                <!-- Google login placeholder -->
-                <Button Height="48"
+                <!-- SIGN UP -->
+                <Button Content="Create an account"
+                        Height="47"
                         Background="#171D31"
-                        BorderBrush="#303951"
+                        Foreground="#B49AFF"
+                        BorderBrush="#49416E"
                         BorderThickness="1"
-                        Foreground="White"
-                        FontSize="14"
-                        Cursor="Hand">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="G"
-                                   Foreground="White"
-                                   FontWeight="Bold"
-                                   FontSize="17"
-                                   Margin="0,0,12,0"/>
-                        <TextBlock Text="Continue using Email"
-                                   VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
+                        FontWeight="SemiBold"
+                        Cursor="Hand"
+                        Click="SignUpButton_Click"/>
 
-                <!-- Register -->
-                <StackPanel Orientation="Horizontal"
-                            HorizontalAlignment="Center"
-                            Margin="0,30,0,0">
-
-                    <TextBlock Text="Don't have an account? "
-                               Foreground="#9299B2"
-                               FontSize="13"/>
-
-                    <TextBlock Text="Sign up"
-                               Foreground="#B49AFF"
-                               FontSize="13"
-                               FontWeight="Bold"
-                               Cursor="Hand"/>
-                </StackPanel>
+                <TextBlock Text="© IceGrape"
+                           Foreground="#555E76"
+                           FontSize="11"
+                           HorizontalAlignment="Center"
+                           Margin="0,35,0,0"/>
 
             </StackPanel>
         </Grid>

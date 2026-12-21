@@ -13,4 +13,13 @@
     <PackageReference Include="MaterialDesignThemes" Version="5.4.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Reference Include="1ceGra4pe">
+      <HintPath>..\1ceGra4pe\Service\bin\Debug\net9.0\1ceGra4pe.dll</HintPath>
+    </Reference>
+    <Reference Include="Service">
+      <HintPath>..\1ceGra4pe\Service\bin\Debug\net9.0\Service.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
 </Project>
